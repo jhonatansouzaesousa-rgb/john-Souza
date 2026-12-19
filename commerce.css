@@ -1,0 +1,253 @@
+#integracoesDialog{
+--bg:#f6f8fa;--paper:white;--ink:#122529;--sub:#506269;--line:#d8e1e4;--accent:#103c40;--gold:#974819;--wash:#e0f1eb;
+margin:auto;border:none;background:var(--bg);color:var(--ink);width:100%;max-width:none;height:100vh;height:100dvh;max-height:none;padding:0;overflow:hidden;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:left;
+}
+#integracoesDialog[data-mode=escuro]{color-scheme:dark;--bg:#161a1e;--paper:#23292e;--ink:#f7fafb;--sub:#c2ced1;--line:#384349;--accent:#13605d;--gold:#ffb878;--wash:#214542}@media(prefers-color-scheme:dark){#integracoesDialog[data-mode=sistema]{color-scheme:dark;--bg:#161a1e;--paper:#23292e;--ink:#f7fafb;--sub:#c2ced1;--line:#384349;--accent:#13605d;--gold:#ffb878;--wash:#214542}}
+html:has(#integracoesDialog[open]){overflow:hidden}
+@keyframes cIn{from{opacity:.35;transform:translateY(5px)}}
+@media(prefers-reduced-motion:no-preference){#integracoesDialog .page,#integracoesDialog #intEtapaAcesso,#integracoesDialog #cwWelcome{animation:cIn .22s ease-out}}
+#integracoesDialog {box-sizing:border-box;min-width:0;overflow-wrap:anywhere;letter-spacing:normal}
+#integracoesDialog .hidden,#integracoesDialog [hidden],#integracoesDialog .int-rodape,#integracoesDialog p:empty{display:none!important}
+#integracoesDialog .int-shell{margin:auto;padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));height:100%;max-height:none;width:100%;overflow:auto;overscroll-behavior:contain;background:none;border:0;border-radius:0;box-shadow:none}
+#integracoesDialog .int-shell > *{max-width:1080px;margin-left:auto;margin-right:auto;min-width:0}
+#integracoesDialog .int-head,#integracoesDialog .line{display:flex;align-items:center;gap:10px;justify-content:space-between}
+#integracoesDialog .int-head{padding:14px 0;background:var(--bg)}
+#integracoesDialog .int-head form{margin:0}
+#integracoesDialog .int-head h2{display:flex;align-items:center;gap:10px;font-size:18px;margin:0;color:var(--ink)}
+#integracoesDialog .brand{border-radius:10px;width:58px;height:42px;object-fit:cover}
+#integracoesDialog .int-card,#integracoesDialog #cwWelcome{background:none;border:0;box-shadow:none;padding:0;margin-block:12px}
+#integracoesDialog #cwWelcome,#integracoesDialog #intEtapaAcesso,#integracoesDialog #intEtapaPlano,#integracoesDialog #intPagamento{max-width:450px;margin:clamp(14px,5vh,64px) auto}
+#integracoesDialog #cwWelcome{text-align:center}
+#integracoesDialog h2,#integracoesDialog h3,#integracoesDialog h4,#integracoesDialog .big{font-weight:700;color:inherit;line-height:1.18;letter-spacing:-.035em;margin:20px 0 14px}
+#integracoesDialog h2,#integracoesDialog .big{font-size:clamp(25px,5vw,33px)}
+#integracoesDialog h3{font-size:21px}
+#integracoesDialog h4{font-size:17px}
+#integracoesDialog p,#integracoesDialog .int-nota,#integracoesDialog small,#integracoesDialog .int-feedback{font-size:14px;line-height:1.45;color:var(--sub);margin:6px 0}
+#integracoesDialog .int-feedback.erro{color:var(--gold)}
+#integracoesDialog button,#integracoesDialog .int-btn{line-height:1.3;font-family:inherit;font-size:15px;font-weight:600;display:inline-flex;justify-content:center;align-items:center;gap:7px;cursor:pointer;border-radius:13px;min-height:46px;padding:10px 13px;background:var(--paper);border:1px solid var(--line);color:var(--ink);text-transform:none;box-shadow:none;width:auto;height:auto;margin:0}
+#integracoesDialog button:active{transform:scale(.98)}
+#integracoesDialog button:disabled{opacity:.65;cursor:wait}
+#integracoesDialog .int-btn,#integracoesDialog .primary,#integracoesDialog button[aria-pressed=true]:not(#intVerSenha){background:var(--accent);border-color:transparent;color:white}
+#integracoesDialog .int-btn,#integracoesDialog .wide{width:100%;margin-top:12px}
+#integracoesDialog .link,#integracoesDialog #intBtnCriar{background:none;color:var(--gold);border:none}
+#integracoesDialog .art{width:100%;display:block;aspect-ratio:1.48;object-fit:cover;border-radius:22px;margin:22px auto}
+#integracoesDialog label,#integracoesDialog .int-linha label{display:block;color:var(--ink);font-weight:600;font-size:14px;margin:10px 0 5px}
+#integracoesDialog input,#integracoesDialog select,#integracoesDialog .int-linha input,#integracoesDialog #intPixCodigo{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:13px;width:100%;height:auto;font-size:16px;min-height:48px}
+#integracoesDialog .int-linha,#integracoesDialog #intEtapaAcesso .row{display:grid!important;grid-template-columns:1fr;gap:6px}
+#integracoesDialog .int-senha-campo{position:relative}
+#integracoesDialog #intSenha{padding-right:54px}
+#integracoesDialog #intVerSenha{position:absolute;right:3px;top:2px;transform:none;background:none;color:var(--ink);border:0}
+#integracoesDialog .box,#integracoesDialog .tile,#integracoesDialog #intPagamento,#integracoesDialog #cwPlan{display:block;border:1px solid var(--line);background:var(--paper);padding:15px;border-radius:17px;color:var(--ink);margin:10px 0;text-align:left}
+#integracoesDialog #intPagamento{margin:12px auto;text-align:center}
+#integracoesDialog #bwStatus,#integracoesDialog #intPixBloco label,#integracoesDialog #intPagamento .int-feedback{color:var(--ink)}
+#integracoesDialog .hero{border-radius:20px;background:radial-gradient(ellipse 65% 155% at 96% 125%,transparent 52%,#df995d 52.5%,transparent 53%,transparent 61%,#cd955a 61.4%,transparent 62%),linear-gradient(115deg,#1a605b,#082a32);padding:20px;color:white;margin:12px 0}
+#integracoesDialog .hero button{color:#103c40;background:white;border-radius:30px;font-size:14px;min-height:42px}
+#integracoesDialog .hero .big{margin:6px 0 15px}
+#integracoesDialog .grid,#integracoesDialog .quick,#integracoesDialog .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#integracoesDialog .grid>*{margin:0}
+#integracoesDialog .quick{grid-template-columns:repeat(4,1fr);gap:6px}
+#integracoesDialog .quick button,#integracoesDialog nav button{flex-direction:column;font-size:12px;padding:12px 1px}
+#integracoesDialog svg{width:23px;height:23px;flex:none}
+#integracoesDialog .tile{overflow:hidden;padding:0;font-weight:400;width:100%}
+#integracoesDialog .tile span{padding:10px;display:block}
+#integracoesDialog .tile b{font-size:17px;display:block}
+#integracoesDialog .photo{display:block;width:100%;aspect-ratio:1.24;object-fit:cover;background:var(--wash);max-height:330px;border-radius:14px}
+#integracoesDialog .tile .photo{border-radius:0}
+#integracoesDialog .pill{display:inline-block;color:var(--ink);background:var(--wash);border-radius:20px;font-size:13px;padding:6px 11px}
+#integracoesDialog nav{position:sticky;bottom:calc(-1 * max(24px,env(safe-area-inset-bottom)));display:grid;grid-template-columns:repeat(5,1fr);background:var(--bg);border-top:1px solid var(--line);padding:4px 0 max(10px,env(safe-area-inset-bottom));margin-top:24px;z-index:3}
+#integracoesDialog nav button{border:0;background:none;color:var(--sub);font-weight:500}
+#integracoesDialog nav button[aria-current=page]{background:var(--wash);color:var(--ink);font-weight:700}
+#integracoesDialog #intEtapaPainel{min-height:calc(100% - 192px)}
+#integracoesDialog summary{cursor:pointer;font-weight:600;padding:6px 0}
+#integracoesDialog .badge{display:grid;place-items:center;width:43px;height:43px;flex:none;background:var(--wash);color:var(--ink);border-radius:14px;font-weight:750}
+#integracoesDialog .grow{flex:1}
+#integracoesDialog .tabs{margin:15px 0}
+#integracoesDialog .int-valor{color:var(--ink);font-size:24px}
+@media(min-width:720px){#integracoesDialog .quick button{font-size:15px} #integracoesDialog .split{display:grid;grid-template-columns:1fr 1fr;gap:22px} #integracoesDialog .hero{padding:28px} #integracoesDialog .int-head{padding-block:20px}}
+@media(max-width:370px){#integracoesDialog .quick{grid-template-columns:1fr 1fr} #integracoesDialog .int-head{gap:4px} #integracoesDialog .int-head h2{font-size:15px} #integracoesDialog nav button{font-size:11px} #integracoesDialog .box{padding:11px}}
+
+#integracoesDialog #intBtnCriar.primary{background:var(--accent);color:white}
+#integracoesDialog .int-shell .int-head button{flex-shrink:0}
+#integracoesDialog .int-shell .int-head .icon-circle-btn{width:44px}
+#integracoesDialog #intEtapaAcesso .row{margin-top:12px}
+#integracoesDialog .photo[style]{background-size:161% 100% !important}
+/* Barber World 6.8.1 · Painel do fornecedor e catálogos */
+#integracoesDialog .int-head .brand { margin-right: 8px }
+#integracoesDialog .int-head form { margin-right: 10px }
+#integracoesDialog .int-head h2 { gap: 0 }
+#integracoesDialog .int-head {
+  padding: 12px 0;
+  gap:0;
+  border-bottom: 1px solid var(--line);
+}
+#integracoesDialog .page > h2 { font-size: clamp(23px, 3vw, 28px); margin: 12px 0 }
+#integracoesDialog .page > h3 { font-size: 18px; margin: 16px 0 8px }
+#integracoesDialog .page > .pill + h2 { margin-top: 10px }
+#integracoesDialog .bwImpMenu { color: var(--ink); margin: 16px 0 6px }
+#integracoesDialog .bwImpMenu h3 { font-size: 18px; margin: 0 0 10px }
+#integracoesDialog .bwImpMenu .bwImpLista { grid-template-columns: minmax(0,1fr); gap: 10px }
+#integracoesDialog .bwImpMenu .bwImpItem {
+  justify-content: flex-start;
+  min-height: 78px;
+  padding: 12px 14px;
+  display: grid;
+  grid-template-columns: 38px minmax(0,1fr);
+  gap: 12px;
+  border-radius: 14px;
+}
+#integracoesDialog .bwImpMenu .bwImpBadge { flex-basis: 38px; height: 38px; font-size: 22px }
+#integracoesDialog .bwImpMenu .bwImpItem b { font-size: 16px }
+#integracoesDialog .bwImpMenu .bwImpItem small { font-size: 13px; margin: 0; font-weight: 400; color: var(--sub) }
+#integracoesDialog .bwImpMenu .bwImpItem span:last-child { gap: 3px }
+#integracoesDialog .bwImpMenu .bwImpPrincipal { border-color: var(--gold) }
+#integracoesDialog .bwImpMais { margin-top: 5px; color: var(--gold) }
+#integracoesDialog .bwImpMenu ~ .hero { margin: 12px 0; padding: 16px 20px; border-radius: 16px }
+#integracoesDialog .bwImpMenu ~ .hero .big { font-size: 28px; margin: 4px 0 10px }
+#integracoesDialog .bwImpMenu ~ .hero + .grid {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 8px;
+}
+#integracoesDialog .bwImpMenu ~ .hero + .grid button { padding: 8px 4px; font-size: 14px }
+#integracoesDialog .bwImpMenu ~ button[data-market^="item:"] { margin: 5px 0; justify-content: flex-start; text-align: left }
+#integracoesDialog .page > label + details.box { padding: 6px 14px; border-radius: 12px }
+#integracoesDialog .page > label input[name="busca"] { margin-top: 5px }
+#integracoesDialog .products {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+}
+#integracoesDialog .products > p { grid-column: 1 / -1 }
+#integracoesDialog .products .tile {
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-start;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  min-width: 0;
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+#integracoesDialog .products .tile .photo {
+  width: 100%;
+  height: clamp(112px,32vw,148px);
+  object-fit: contain;
+  object-position: center;
+  aspect-ratio: auto;
+  background-color: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+#integracoesDialog .products .tile span {
+  display: grid;
+  grid-template-rows: minmax(2.8em,auto) auto auto 0 auto;
+  grid-template-columns: minmax(0,1fr);
+  padding: 11px 12px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+#integracoesDialog .products .tile span br { visibility:hidden; height:0 }
+#integracoesDialog .products .tile b { margin: 5px 0 7px; color: var(--gold); font-size: 18px }
+#integracoesDialog nav[aria-label="Commerce"] button { padding: 10px 1px; min-width: 0 }
+#integracoesDialog :is(button,summary,input):focus-visible { outline: 2px solid var(--gold); outline-offset: 2px }
+@media (hover:hover) {
+  #integracoesDialog :is(.products .tile, .bwImpMenu button, .bwImpMenu ~ button, .bwImpMenu ~ .grid button):hover { border-color: var(--gold); background-color: var(--wash) }
+}
+@media (min-width: 570px) {
+  #integracoesDialog .products { grid-template-columns: repeat(3,minmax(0,1fr)) }
+  #integracoesDialog .bwImpMenu ~ .hero { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 16px }
+  #integracoesDialog .bwImpMenu ~ .hero button { grid-area: 1 / 2 / 3 / 3; padding-inline: 18px }
+  #integracoesDialog .bwImpMenu ~ .hero .big { grid-area: 2 / 1; margin: 0 }
+}
+@media (min-width: 760px) {
+  #integracoesDialog .bwImpMenu .bwImpLista { grid-template-columns: repeat(3,minmax(0,1fr)) }
+  #integracoesDialog .products { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px }
+  #integracoesDialog .page:has(> .bwImpMenu ~ .hero) {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    column-gap: 10px;
+  }
+  #integracoesDialog .page:has(> .bwImpMenu ~ .hero) > * { grid-column: 1 / -1; min-width:0 }
+  #integracoesDialog .page:has(> .bwImpMenu ~ .hero) > button[data-market^="item:"] { grid-column: auto }
+  #integracoesDialog .page > .pill { justify-self: start; align-self:start }
+}
+@media (min-width: 1024px) {
+  #integracoesDialog .products { grid-template-columns: repeat(5,minmax(0,1fr)) }
+}
+@media (max-width: 420px) {
+  #integracoesDialog .int-head form { margin-right: 5px }
+  #integracoesDialog .int-shell { padding-left: max(12px,env(safe-area-inset-left)); padding-right: max(12px,env(safe-area-inset-right)) }
+  #integracoesDialog .products { gap: 10px }
+  #integracoesDialog .products .tile span { padding: 9px; font-size:13px }
+  #integracoesDialog .bwImpMenu ~ .hero + .grid { gap: 5px }
+  #integracoesDialog .bwImpMenu ~ .hero + .grid button { font-size: clamp(11px,3.25vw,13px); padding-inline: 2px }
+}
+
+/* 6.9 · Origem do fornecedor e destino da entrega */
+#integracoesDialog .geo69 { margin: 14px 0; padding: 14px 16px; border-radius: 15px; }
+#integracoesDialog .geoTop {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px}
+#integracoesDialog .geoTop strong {display:block;font-size:19px;line-height:1.3;margin:2px 0}
+#integracoesDialog .geoTop small {display:block;margin:0;font-size:13px}
+#integracoesDialog .geoTop > div:last-child,#integracoesDialog .geoBtns,#integracoesDialog .geoFilters {display:flex;flex-wrap:wrap;gap:6px}
+#integracoesDialog .geo69 .link {font-size:14px;min-height:40px;padding:6px}
+#integracoesDialog .geo69 .geoSelect {display:none}
+#integracoesDialog .geoTop .link + .link {margin-left:9px}
+#integracoesDialog .geoFilters button {margin-right:4px}
+#integracoesDialog .geoFilters {margin:12px 0 0;border-top:1px solid var(--line);padding-top:12px}
+#integracoesDialog .geoFilters button {font-size:13px;min-height:40px;padding:8px 12px;border-radius:24px}
+#integracoesDialog .geo69 > small, #integracoesDialog #regions69 small {font-size:12px;display:block;margin:5px 0}
+#integracoesDialog .edit69 form {margin-top:8px;border-top:1px solid var(--line);padding:5px 0}
+#integracoesDialog .geoFields {display:grid;grid-template-columns:minmax(0,1fr) 100px minmax(0,1.45fr) minmax(0,1.45fr);gap:10px}
+#integracoesDialog .geoFields input,#integracoesDialog .geoFields select {margin-top:5px;min-width:0;height:48px}
+#integracoesDialog .geoBtns {margin-top:10px}
+#integracoesDialog .geo69 .geoMsg {color:var(--gold)}
+#integracoesDialog #stores59 {display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+#integracoesDialog #stores59 article {margin:0;display:flex;flex-direction:column;align-items:flex-start;overflow-wrap:anywhere}
+#integracoesDialog #stores59 h3 {margin:12px 0 6px}
+#integracoesDialog #stores59 article p {margin:2px 0 6px}
+#integracoesDialog #stores59 article button {margin-top:auto}
+#integracoesDialog .products .tile.product69 > span {grid-template-rows:minmax(2.8em,auto) auto 1fr auto auto auto;flex:1}
+#integracoesDialog .product69 small {font-size:12px;margin:1px 0;display:block}
+#integracoesDialog .product69 em {font-size:12px;font-style:normal;color:var(--ink);font-weight:600;line-height:1.4;margin:6px 0 2px}
+#integracoesDialog #regions69 {border:1px solid var(--line);padding:12px;border-radius:12px;margin:10px 0;min-width:0}
+#integracoesDialog #regions69 label {display:inline-flex;align-items:center;margin:5px 16px 5px 0;padding:6px 0}
+#integracoesDialog #regions69 input {width:20px;height:20px;min-height:20px;margin:0 6px 0 0}
+#integracoesDialog #geoCadastro .geoFields {grid-template-columns:minmax(0,1fr) 90px;gap:0 8px}
+#integracoesDialog #geoCadastro label:nth-child(n+3){grid-column:1/-1}
+@media(max-width:700px){
+  #integracoesDialog .geo69 {padding:12px}
+  #integracoesDialog .geoFields {grid-template-columns:minmax(0,1fr) 90px;gap:0 8px}
+  #integracoesDialog .geoFields label:nth-child(n+3){grid-column:1/-1}
+  #integracoesDialog .geoFilters {display:none}
+  #integracoesDialog .geo69 .geoSelect {display:block;min-height:42px;padding:9px;margin-top:4px}
+  #integracoesDialog .geoTop .link {padding:4px 4px 4px 0;font-size:13px}
+  #integracoesDialog .geoBtns button {font-size:14px}
+}
+
+#integracoesDialog #intEndereco692{max-width:450px;margin:clamp(14px,5vh,64px) auto;padding:0}
+#integracoesDialog .narrow692 .geoFields{grid-template-columns:minmax(0,1fr) 92px;gap:0 10px}
+#integracoesDialog .narrow692 .geoFields label:nth-child(n+3){grid-column:1/-1}
+#integracoesDialog .street692{display:grid;grid-template-columns:minmax(0,1fr) minmax(95px,24%);gap:0 10px}
+#integracoesDialog .street692 label:last-child{grid-column:1/-1}
+#integracoesDialog .street692 input{min-width:0;width:100%;margin-top:5px}
+#integracoesDialog .more692{margin:12px 0}
+#integracoesDialog .more692 summary{font-size:14px;font-weight:500;color:var(--gold);cursor:pointer}
+#integracoesDialog .narrow692 h4{margin:0 0 6px}
+#integracoesDialog #sedeLoja692{padding:0}
+#integracoesDialog #sedeLoja692 .geoFields{grid-template-columns:minmax(0,1fr) 90px}
+#integracoesDialog #sedeLoja692 .geoFields label:nth-child(n+3){grid-column:1/-1}
+#integracoesDialog #intAssinar:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:380px){#integracoesDialog .street692{display:block}}
+
+#integracoesDialog .formas693{display:grid;gap:10px;margin:20px auto 10px;max-width:450px}
+#integracoesDialog .formas693 h4{margin:0 0 3px;font-size:16px;text-align:left;color:var(--ink)}
+#integracoesDialog .formas693 small{display:block;margin:2px 0 0;text-align:left;line-height:1.45;color:var(--sub);font-size:13px}
+#integracoesDialog .pagar693{display:flex;align-items:center;justify-content:center;gap:0;width:100%;min-height:54px;border-radius:16px;font-size:clamp(15px,4vw,17px);font-weight:700;padding:12px 8px;line-height:1.25;text-decoration:none;box-sizing:border-box;cursor:pointer}
+#integracoesDialog .pagar693 svg{flex:none;margin-right:9px}
+#integracoesDialog .cartao693{background:#275ed9;color:#fff;border:1px solid #306dea}
+#integracoesDialog .pix693{background:#fff;color:#1b3134;border:1px solid #c7d7d7;font-size:20px}
+#integracoesDialog .pagar693:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#integracoesDialog .pagar693:hover:not(:disabled){filter:brightness(.94)}
+#integracoesDialog .pagar693:disabled,#integracoesDialog #intAssinar:disabled{opacity:.6;cursor:not-allowed}
+#integracoesDialog #fatura693{margin:14px 0}
+#integracoesDialog #intCancelar691{margin:0 auto}

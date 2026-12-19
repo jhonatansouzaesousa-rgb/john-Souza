@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<title>Oferta • Barber World Commerce</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f7f7;color:#163539;font:16px/1.5 system-ui;margin:0;padding:calc(20px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}
+main{max-width:680px;margin:auto}header{display:flex;align-items:center;gap:12px;font-weight:650;margin-bottom:18px}header img{width:56px;height:45px;object-fit:cover;border-radius:12px}
+article{background:white;border-radius:22px;overflow:hidden;box-shadow:0 12px 40px #103c4010}#foto{width:100%;max-height:52vh;object-fit:contain;background:#eef1ef}section{padding:22px;overflow-wrap:anywhere}
+h1{font-size:clamp(24px,6vw,34px);letter-spacing:-.04em;line-height:1.15;margin:0 0 12px}strong{font-size:28px;color:#0c5750}p{white-space:pre-line}aside{background:#e7f3ee;border-radius:14px;padding:14px;font-size:14px}a{display:block;background:#103c40;color:white;padding:15px;text-align:center;text-decoration:none;border-radius:14px;font-weight:bold;margin-top:20px}footer{color:#53686b;font-size:14px;margin-top:18px}
+</style></head><body><main><header><img src="./logo-bw.jpg" alt="BW">Barber World Commerce</header>
+<p id="status" role="status">Consultando disponibilidade…</p>
+<article hidden id="card"><img id="foto" hidden alt="" referrerpolicy="no-referrer">
+<section><h1 id="titulo"></h1><strong id="preco"></strong><p id="descricao"></p><aside id="entrega"></aside><a rel="noopener noreferrer" id="whats">Consultar pelo WhatsApp →</a></section></article>
+<footer>Confirme a quantidade, o frete e o prazo com o revendedor. Esta página não recebe pagamentos.</footer></main>
+<script>
+(async()=>{
+ const get=k=>document.getElementById(k),id=new URLSearchParams(location.search).get('id');
+ try{
+   if(!/^[0-9a-f-]{36}$/i.test(id||''))throw Error('link');
+   const r=await fetch('https://qxjwwfgiwecvzlayrbdu.supabase.co/rest/v1/rpc/bw5_oferta',{
+     method:'POST',headers:{apikey:'sb_publishable_8oKCjHe11FvWH1SF0xwMLw_gijLsNOX','Content-Type':'application/json'},body:JSON.stringify({codigo:id})});
+   if(!r.ok)throw Error('request');
+   const x=await r.json();
+   if(!x){get('status').textContent='Esta oferta não está disponível no momento.';return}
+   document.title=x.titulo+' • BW Commerce';
+   get('titulo').textContent=x.titulo;
+   get('descricao').textContent=x.descricao;
+   get('preco').textContent=(x.preco/100).toLocaleString('pt-BR',{currency:'BRL',style:'currency'});
+   if(/^https:\/\//.test(x.foto)){const pic=get('foto');pic.onload=()=>pic.hidden=false;pic.alt=x.titulo;pic.src=x.foto}
+   get('entrega').textContent=x.modo==='retirada'?'Retirada em '+x.cidade+' / '+x.uf:({local:'Atendimento em '+x.cidade+' / '+x.uf,macrorregiao:'Consulte as regiões atendidas pelo fornecedor.',regional:'Atendimento regional. Consulte sua cidade.',estadual:'Atendimento em '+x.uf,nacional:'Atendimento nacional.'})[x.tipo];
+   get('whats').href='https://wa.me/'+x.contato+'?text='+encodeURIComponent('Olá! Tenho interesse em '+x.titulo+'. Pode confirmar a disponibilidade? '+location.origin+location.pathname+'?id='+id);
+   get('status').hidden=true;get('card').hidden=false;
+ }catch(e){get('status').textContent=e.message==='link'?'Link de oferta inválido.':'Não foi possível consultar a oferta. Tente novamente.'}
+})();
+</script></body></html>

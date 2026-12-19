@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barber World — Sem ligação</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background-color: #0e0f12;
+      color: #f4f4f6;
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+    .card {
+      max-width: 360px;
+      width: 100%;
+      background: #17191f;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 28px 22px;
+    }
+    h1 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      color: #e09f67;
+    }
+    p {
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: #b8bcc6;
+      margin-bottom: 22px;
+    }
+    button {
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 10px;
+      background: #c98249;
+      color: #0e0f12;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    button:active {
+      opacity: 0.88;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Sem ligação à internet</h1>
+    <p>Não foi possível ligar ao Barber World. Verifica o Wi-Fi ou os dados móveis e tenta novamente.</p>
+    <button type="button" onclick="tentarNovamente()">Tentar novamente</button>
+  </div>
+
+  <script>
+    const TARGET_URL = "https://barbearia-mvp-3.vercel.app/";
+    function tentarNovamente() {
+      window.location.replace(TARGET_URL);
+    }
+  </script>
+</body>
+</html>

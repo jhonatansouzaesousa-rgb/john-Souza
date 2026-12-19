@@ -1,0 +1,5 @@
+﻿Barber World | Galeria Android 6.1
+Instalar.ps1 confere a versão, salva os originais na Área de Trabalho, atualiza o projeto, sincroniza o Android e pede ao Gradle um APK de teste. Instale o APK no celular. Não publica na Vercel nem altera o banco.
+Teste com 1 JPG local, 2 fotos da galeria, cancelamento, troca de capa e limite de 8. Confira a prévia antes de salvar. Ao salvar, as fotos ficam públicas por link. Se o sistema recusar a atualização por assinatura diferente, use a assinatura original e preserve os dados do aparelho.
+Para voltar, restaure index.html e revenda-login.js em www e MainActivity.java no pacote com.barberworld.app. Se GaleriaBW.java não existia antes, remova apenas esse novo arquivo. Sincronize e gere novamente o APK.
+Exemplo-Previa.csv é fictício e serve para Simulador e prévia de CSV na conta de revendedor. Custos em centavos, um SKU por variação. Essa prévia não grava produtos.
